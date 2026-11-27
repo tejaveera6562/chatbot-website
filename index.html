@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Orbit, a calm and capable AI workspace for thoughtful conversations." />
+  <title>Orbit AI | Your thinking partner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <a class="brand" href="#" aria-label="Orbit home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>orbit</span>
+        </a>
+        <button class="icon-button mobile-only" id="close-sidebar" aria-label="Close navigation" title="Close navigation">×</button>
+      </div>
+
+      <button class="new-chat-button" id="new-chat"><span class="plus-icon">+</span> New conversation <span class="shortcut">⌘ K</span></button>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#chat"><span class="nav-icon">◌</span> Chat</a>
+        <a class="nav-item" href="#discover"><span class="nav-icon">✦</span> Discover</a>
+        <a class="nav-item" href="#library"><span class="nav-icon">▱</span> Library</a>
+      </nav>
+
+      <div class="history-heading"><span>Recent</span><button class="text-button" id="clear-history">Clear</button></div>
+      <div class="chat-history" id="chat-history">
+        <button class="history-item selected"><span class="history-dot"></span><span>Planning a better morning</span></button>
+        <button class="history-item"><span class="history-dot"></span><span>Weekend in Copenhagen</span></button>
+        <button class="history-item"><span class="history-dot"></span><span>Explain quantum computing</span></button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="profile-button" aria-label="Open profile menu"><span class="avatar">JD</span><span class="profile-copy"><strong>Jordan Davis</strong><small>Personal workspace</small></span><span class="chevron">⌄</span></button>
+      </div>
+    </aside>
+
+    <main class="chat-panel" id="chat">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="open-sidebar" aria-label="Open navigation" title="Open navigation">☰</button>
+        <div class="conversation-title"><span class="status-dot"></span><span id="conversation-name">Planning a better morning</span><button class="edit-title" aria-label="Edit conversation title">✎</button></div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">☼</button>
+          <button class="icon-button" id="share-chat" aria-label="Share conversation" title="Share conversation">↗</button>
+          <button class="icon-button" id="more-options" aria-label="More options" title="More options">•••</button>
+        </div>
+      </header>
+
+      <section class="conversation" aria-live="polite">
+        <div class="conversation-inner" id="message-list">
+          <div class="date-divider"><span>Today, 9:41 AM</span></div>
+          <article class="message user-message">
+            <div class="message-content"><p>How can I build a calmer, more productive morning routine?</p><time>9:41 AM</time></div>
+            <span class="avatar user-avatar">JD</span>
+          </article>
+          <article class="message assistant-message">
+            <div class="assistant-avatar" aria-hidden="true"><span></span></div>
+            <div class="message-content"><p>Great question. A good morning routine should give you a sense of direction without making you feel rushed. Here’s a simple framework to try:</p>
+              <ol><li><strong>Start screen-free.</strong> Give yourself 20–30 minutes before checking notifications.</li><li><strong>Move your body.</strong> A short walk or stretch can shift your energy quickly.</li><li><strong>Choose one priority.</strong> Decide what would make today feel meaningful, then protect time for it.</li></ol>
+              <p>Keep it light at first. Consistency matters more than packing your morning with tasks.</p><time>9:42 AM</time>
+              <div class="message-tools"><button title="Copy response" aria-label="Copy response">▣</button><button title="Good response" aria-label="Good response">♡</button><button title="Bad response" aria-label="Bad response">♧</button><button title="Regenerate response" aria-label="Regenerate response">↻</button></div>
+            </div>
+          </article>
+          <div class="typing-indicator" id="typing-indicator" hidden><div class="assistant-avatar"><span></span></div><div class="typing-bubble"><i></i><i></i><i></i></div></div>
+        </div>
+      </section>
+
+      <section class="composer-area">
+        <div class="suggestion-row" id="suggestions">
+          <button class="suggestion">Make this more actionable <span>→</span></button>
+          <button class="suggestion">Create a 7-day plan <span>→</span></button>
+          <button class="suggestion">What else should I consider? <span>→</span></button>
+        </div>
+        <form class="composer" id="chat-form">
+          <textarea id="message-input" rows="1" placeholder="Ask Orbit anything..." aria-label="Message Orbit"></textarea>
+          <div class="composer-footer"><div class="composer-tools"><button type="button" class="tool-button" title="Attach a file" aria-label="Attach a file">⌕</button><button type="button" class="tool-button" title="Add image" aria-label="Add image">▧</button><span class="model-label"><span class="sparkle">✦</span> Orbit 2.0 <span class="chevron">⌄</span></span></div><div class="send-tools"><span class="character-count" id="character-count">0 / 2,000</span><button type="submit" class="send-button" id="send-button" aria-label="Send message" title="Send message">↑</button></div></div>
+        </form>
+        <p class="disclaimer">Orbit can make mistakes. Check important information.</p>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
